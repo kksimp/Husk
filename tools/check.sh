@@ -3,6 +3,7 @@
 #   tools/check.sh            from the repository root; AIL=/path/to/ail (default ../ail)
 # Prints only failures; the last line is `CHECK GREEN` or `CHECK RED (N)`.
 set -u
+export AIL_FIX=0  # the gate reports; it never rewrites the source
 cd "$(git rev-parse --show-toplevel)"
 ail_dir=${AIL:-../ail}
 pin=$(cat .ail-version)

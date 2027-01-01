@@ -183,18 +183,18 @@ pub fn name(id str) str
 ## Bytes and file counts per kind over `files`, in `KINDS` order, empty kinds left out.
 ## A hard link counts once, as in the scan's totals.
 pub fn totals(files List[model.Entry]) List[Kind]
-    mut bytes := Map[str, int]()
+    mut sizes := Map[str, int]()
     mut count := Map[str, int]()
     mut seen := Set[str]()
     for e in files
         if e.nlink > 1 and not seen.add("{e.dev}:{e.ino}")
             continue
         k := of(e.path)
-        bytes[k] = (bytes.get(k) else 0) + e.bytes()
+        sizes[k] = (sizes.get(k) else 0) + e.bytes()
         count[k] = (count.get(k) else 0) + 1
     mut out := List[Kind]()
     for k in KINDS
-        n := bytes.get(k.0) else 0
+        n := sizes.get(k.0) else 0
         if n > 0
             out.push(Kind(id: k.0, name: k.1, bytes: n, count: count.get(k.0) else 0))
     out
